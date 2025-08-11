@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZL俱乐部 - 专业陪玩服务</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #00d2ff;
+            --dark-bg: #0f172a;
+            --light-bg: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1e3a8a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://img.z4a.net/image/1000068529.xwypP') center/cover no-repeat;
+            filter: blur(12px) brightness(0.5);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部导航 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .lang-toggle {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 5px;
+            display: flex;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+        
+        .lang-toggle span {
+            padding: 5px 15px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        
+        .lang-toggle .active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        /* 主内容区 */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 40px 0;
+        }
+        
+        .avatar-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 40px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: url('https://img.z4a.net/image/1000068529.xwypP') center/cover no-repeat;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(37, 117, 252, 0.6),
+                        inset 0 0 30px rgba(0, 210, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: inherit;
+            filter: blur(20px);
+            z-index: -1;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .social-icon:hover::before {
+            opacity: 1;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textGlow 2s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(0, 210, 255, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(0, 210, 255, 0.8), 0 0 30px rgba(37, 117, 252, 0.6); }
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* 内容区块 */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+        
+        .advantages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .advantage-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+            border-color: rgba(0, 210, 255, 0.3);
+        }
+        
+        .advantage-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .advantage-card h3 i {
+            margin-right: 10px;
+        }
+        
+        /* 团队成员 */
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .member-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+        
+        .member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .member-role {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .member-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        
+        .member-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .member-link:hover {
+            color: white;
+        }
+        
+        /* 登录/注册表单 */
+        .auth-section {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .auth-tab.active {
+            background: var(--primary-color);
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+        
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .copyright {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .auth-section {
+                padding: 30px 20px;
+            }
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animated {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                ZL俱乐部
+            </div>
+            <nav class="nav-links">
+                <a href="#advantages">服务优势</a>
+                <a href="#team">团队成员</a>
+                <a href="#partners">合作伙伴</a>
+                <a href="#auth">登录/注册</a>
+            </nav>
+            <div class="lang-toggle">
+                <span class="active">中文</span>
+                <span>EN</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="avatar-container">
+                    <div class="avatar"></div>
+                </div>
+                
+                <h1 class="animated">ZL专业陪玩俱乐部</h1>
+                <p class="tagline animated delay-1">轻松开玩，陪玩无忧 - 等你来约</p>
+                
+                <div class="social-icons">
+                    <a href="https://b23.tv/bd6bvc8" class="social-icon animated delay-2" target="_blank">
+                        <i class="fab fa-bilibili"></i>
+                    </a>
+                    <a href="https://github.com/muxi-danran" class="social-icon animated delay-3" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://gitee.com/muxidanran" class="social-icon animated delay-4" target="_blank">
+                        <i class="fab fa-git-alt"></i>
+                    </a>
+                    <a href="mailto:danranmuxi@outlook.com" class="social-icon animated delay-2">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </section>
+
+            <section id="advantages" class="section">
+                <h2 class="section-title">我们的优势</h2>
+                <div class="advantages">
+                    <div class="advantage-card animated">
+                        <h3><i class="fas fa-tag"></i> 价格透明</h3>
+                        <p>明码标价，无隐藏消费，让您消费得明明白白</p>
+                    </div>
+                    <div class="advantage-card animated delay-1">
+                        <h3><i class="fas fa-sliders-h"></i> 灵活选择</h3>
+                        <p>娱乐/技术套餐适配不同需求，总有一款适合您</p>
+                    </div>
+                    <div class="advantage-card animated delay-2">
+                        <h3><i class="fas fa-user-shield"></i> 专业陪玩</h3>
+                        <p>超自然专属“开棺+保镖”组合，保障您的游戏体验</p>
+                    </div>
+                    <div class="advantage-card animated delay-3">
+                        <h3><i class="fas fa-book"></i> 规则清晰</h3>
+                        <p>赔付、加价条款明确，避免纠纷，玩得放心</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="team" class="section">
+                <h2 class="section-title">团队成员</h2>
+                <div class="team-members">
+                    <div class="member-card animated">
+                        <div class="member-role">团长</div>
+                        <h3 class="member-name">别哭^</h3>
+                        <a href="https://v.kuaishou.com/Jl98Ygay" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                    <div class="member-card animated delay-1">
+                        <div class="member-role">副团长</div>
+                        <h3 class="member-name">49喵酱</h3>
+                        <a href="https://v.kuaishou.com/7Fttf5MH" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                    <div class="member-card animated delay-2">
+                        <div class="member-role">成员</div>
+                        <h3 class="member-name">未知</h3>
+                        <a href="https://v.kuaishou.com/J232AxZL" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                    <div class="member-card animated delay-3">
+                        <div class="member-role">成员</div>
+                        <h3 class="member-name">狒狒</h3>
+                        <a href="https://v.kuaishou.com/nonUTrd2" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                    <div class="member-card animated">
+                        <div class="member-role">成员</div>
+                        <h3 class="member-name">夏静吟</h3>
+                        <a href="https://v.kuaishou.com/JToMv8e8" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                    <div class="member-card animated delay-1">
+                        <div class="member-role">成员</div>
+                        <h3 class="member-name">毛毛</h3>
+                        <a href="https://v.kuaishou.com/7IMleth3" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="partners" class="section">
+                <h2 class="section-title">合作伙伴</h2>
+                <div class="team-members">
+                    <div class="member-card animated">
+                        <h3 class="member-name">千寻俱乐部</h3>
+                        <a href="https://v.kuaishou.com/7IMleth3" class="member-link" target="_blank">查看主页</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="auth" class="section">
+                <h2 class="section-title">加入我们</h2>
+                <div class="auth-section animated">
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" data-tab="login">登录</div>
+                        <div class="auth-tab" data-tab="register">注册</div>
+                    </div>
+                    
+                    <form id="login-form" class="auth-form active">
+                        <div class="form-group">
+                            <label for="login-email">电子邮箱</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">密码</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn">登录</button>
+                    </form>
+                    
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name">用户名</label>
+                            <input type="text" id="register-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">电子邮箱</label>
+                            <input type="email" id="register-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">密码</label>
+                            <input type="password" id="register-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">确认密码</label>
+                            <input type="password" id="register-confirm" required>
+                        </div>
+                        <button type="submit" class="btn">注册</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-logo">ZL俱乐部</div>
+            <p class="tagline">轻松开玩，陪玩无忧 - 等你来约</p>
+            <p class="copyright">© 2023 ZL俱乐部. 保留所有权利</p>
+        </footer>
+    </div>
+
+    <script>
+        // 登录/注册切换
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                // 更新标签激活状态
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 显示对应的表单
+                const tabId = tab.getAttribute('data-tab');
+                document.querySelectorAll('.auth-form').forEach(form => {
+                    form.classList.remove('active');
+                });
+                document.getElementById(`${tabId}-form`).classList.add('active');
+            });
+        });
+        
+        // 阻止表单提交（静态页面演示）
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('功能演示，实际部署时需连接后端服务');
+            });
+        });
+        
+        // 语言切换
+        document.querySelectorAll('.lang-toggle span').forEach(span => {
+            span.addEventListener('click', () => {
+                document.querySelectorAll('.lang-toggle span').forEach(s => s.classList.remove('active'));
+                span.classList.add('active');
+                
+                // 这里可以添加实际的语言切换逻辑
+                if(span.textContent === 'EN') {
+                    alert('Switching to English');
+                } else {
+                    alert('切换到中文');
+                }
+            });
+        });
+        
+        // 滚动动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.animated');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
